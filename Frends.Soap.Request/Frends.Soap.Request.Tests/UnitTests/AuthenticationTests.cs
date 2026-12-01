@@ -10,7 +10,7 @@ namespace Frends.Soap.Request.Tests.UnitTests;
 public class AuthenticationTests
 {
     private const string TestUrl = "https://example.com/service";
-    private const string TestSoapEnvelope = @"<?xml version=""1.0""?><soap:Envelope xmlns:soap=""https://www.w3.org/2003/05/soap-envelope""><soap:Body/></soap:Envelope>";
+    private const string TestSoapEnvelope = @"<?xml version=""1.0""?><soap:Envelope xmlns:soap=""http://www.w3.org/2003/05/soap-envelope""><soap:Body/></soap:Envelope>";
 
     [Test]
     public void BuildHttpRequest_WithOAuthNone_NoAuthorizationHeader()

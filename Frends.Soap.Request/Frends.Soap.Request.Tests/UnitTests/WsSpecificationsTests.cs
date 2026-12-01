@@ -22,7 +22,7 @@ public class WsSpecificationsTests
         var envelope = SoapMessageBuilder.BuildEnvelope(SimpleBody, SoapVersion.Soap12, options, string.Empty, TestUrl, "GetWeather");
 
         // Assert
-        Assert.That(envelope, Does.Contain("https://www.w3.org/2005/08/addressing"));
+        Assert.That(envelope, Does.Contain("http://www.w3.org/2005/08/addressing"));
         Assert.That(envelope, Does.Contain("Action"));
         Assert.That(envelope, Does.Contain("ReplyTo"));
 
@@ -41,7 +41,7 @@ public class WsSpecificationsTests
         var envelope = SoapMessageBuilder.BuildEnvelope(SimpleBody, SoapVersion.Soap12, options);
 
         // Assert
-        Assert.That(envelope, Does.Contain("https://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"));
+        Assert.That(envelope, Does.Contain("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"));
         Assert.That(envelope, Does.Contain("UsernameToken"));
         Assert.That(envelope, Does.Contain("test-user"));
 
@@ -60,7 +60,7 @@ public class WsSpecificationsTests
         var envelope = SoapMessageBuilder.BuildEnvelope(SimpleBody, SoapVersion.Soap12, options);
 
         // Assert
-        Assert.That(envelope, Does.Contain("https://docs.oasis-open.org/ws-rx/wsrm/200702"));
+        Assert.That(envelope, Does.Contain("http://docs.oasis-open.org/ws-rx/wsrm/200702"));
         Assert.That(envelope, Does.Contain("Sequence"));
 
         var doc = new XmlDocument();
@@ -78,7 +78,7 @@ public class WsSpecificationsTests
         var envelope = SoapMessageBuilder.BuildEnvelope(SimpleBody, SoapVersion.Soap12, options, string.Empty, TestUrl);
 
         // Assert
-        Assert.That(envelope, Does.Contain("https://schemas.xmlsoap.org/ws/2004/09/policy"));
+        Assert.That(envelope, Does.Contain("http://schemas.xmlsoap.org/ws/2004/09/policy"));
         Assert.That(envelope, Does.Contain("PolicyReference"));
 
         var doc = new XmlDocument();
@@ -96,7 +96,7 @@ public class WsSpecificationsTests
         var envelope = SoapMessageBuilder.BuildEnvelope(SimpleBody, SoapVersion.Soap12, options, string.Empty, TestUrl);
 
         // Assert
-        Assert.That(envelope, Does.Contain("https://docs.oasis-open.org/ws-sx/ws-trust/200512"));
+        Assert.That(envelope, Does.Contain("http://docs.oasis-open.org/ws-sx/ws-trust/200512"));
 
         var doc = new XmlDocument();
         doc.LoadXml(envelope);
@@ -113,7 +113,7 @@ public class WsSpecificationsTests
         var envelope = SoapMessageBuilder.BuildEnvelope(SimpleBody, SoapVersion.Soap12, options, string.Empty, TestUrl);
 
         // Assert
-        Assert.That(envelope, Does.Contain("https://docs.oasis-open.org/wsfed/federation/200706"));
+        Assert.That(envelope, Does.Contain("http://docs.oasis-open.org/wsfed/federation/200706"));
 
         var doc = new XmlDocument();
         doc.LoadXml(envelope);
@@ -163,7 +163,7 @@ public class WsSpecificationsTests
     {
         var options = CreateMinimalOptions();
         options.IncludeWsAddressing = true;
-        options.WsAddressingReplyTo = "https://www.w3.org/2005/08/addressing/anonymous";
+        options.WsAddressingReplyTo = "http://www.w3.org/2005/08/addressing/anonymous";
         return options;
     }
 
@@ -197,7 +197,7 @@ public class WsSpecificationsTests
     {
         var options = CreateMinimalOptions();
         options.IncludeWsTrust = true;
-        options.WsTrustRequestType = "https://docs.oasis-open.org/ws-sx/ws-trust/200512/Issue";
+        options.WsTrustRequestType = "http://docs.oasis-open.org/ws-sx/ws-trust/200512/Issue";
         options.WsTrustTokenType = "urn:oasis:names:tc:SAML:2.0:assertion";
         return options;
     }

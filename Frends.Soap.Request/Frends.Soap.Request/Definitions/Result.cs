@@ -1,4 +1,4 @@
-﻿namespace Frends.Soap.Request.Definitions;
+namespace Frends.Soap.Request.Definitions;
 
 /// <summary>
 /// Result of the task.
@@ -16,7 +16,7 @@ public class Result
     /// </summary>
     /// <example>
     ///     &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    ///     &lt;soap:Envelope xmlns:soap="https://schemas.xmlsoap.org/soap/envelope/"&gt;
+    ///     &lt;soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
     ///     &lt;soap:Body&gt;
     ///         &lt;GetWeatherResponse xmlns="https://example.com/weatherservice"&gt;
     ///             &lt;Temperature&gt;20&lt;/Temperature&gt;

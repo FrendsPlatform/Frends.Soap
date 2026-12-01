@@ -10,16 +10,16 @@ namespace Frends.Soap.Request.Helpers;
 internal static class WsSpecificationsHandler
 {
     private const string WsseNamespace =
-        "https://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd";
+        "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd";
 
     private const string WsuNamespace =
-        "https://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd";
+        "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd";
 
-    private const string WsaNamespace = "https://www.w3.org/2005/08/addressing";
-    private const string WsrmNamespace = "https://docs.oasis-open.org/ws-rx/wsrm/200702";
-    private const string WspNamespace = "https://schemas.xmlsoap.org/ws/2004/09/policy";
-    private const string WstNamespace = "https://docs.oasis-open.org/ws-sx/ws-trust/200512";
-    private const string WfedNamespace = "https://docs.oasis-open.org/wsfed/federation/200706";
+    private const string WsaNamespace = "http://www.w3.org/2005/08/addressing";
+    private const string WsrmNamespace = "http://docs.oasis-open.org/ws-rx/wsrm/200702";
+    private const string WspNamespace = "http://schemas.xmlsoap.org/ws/2004/09/policy";
+    private const string WstNamespace = "http://docs.oasis-open.org/ws-sx/ws-trust/200512";
+    private const string WfedNamespace = "http://docs.oasis-open.org/wsfed/federation/200706";
 
     internal static bool HasHeaders(Options options) =>
         options.IncludeWsSecurity ||

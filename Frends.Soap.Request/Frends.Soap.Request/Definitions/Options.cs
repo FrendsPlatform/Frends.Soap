@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Frends.Soap.Request.Attributes;
 using Frends.Soap.Request.Definitions.Enums;
@@ -83,7 +83,7 @@ public class Options
     /// <summary>
     /// WS-Addressing ReplyTo address.
     /// </summary>
-    /// <example>https://www.w3.org/2005/08/addressing/anonymous</example>
+    /// <example>http://www.w3.org/2005/08/addressing/anonymous</example>
     [DefaultValue("")]
     [DisplayFormat(DataFormatString = "Text")]
     [UIHint(nameof(IncludeWsAddressing), "", true)]
@@ -142,7 +142,7 @@ public class Options
     /// <summary>
     /// WS-Trust request type URI.
     /// </summary>
-    /// <example>https://docs.oasis-open.org/ws-sx/ws-trust/200512/Issue</example>
+    /// <example>http://docs.oasis-open.org/ws-sx/ws-trust/200512/Issue</example>
     [DefaultValue("")]
     [DisplayFormat(DataFormatString = "Text")]
     [UIHint(nameof(IncludeWsTrust), "", true)]

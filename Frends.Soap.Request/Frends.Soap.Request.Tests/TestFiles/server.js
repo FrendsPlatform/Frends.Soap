@@ -1,4 +1,4 @@
-﻿// SOAP test server using ONLY built-in Node.js modules (no npm install required)
+// SOAP test server using ONLY built-in Node.js modules (no npm install required)
 const http = require('http');
 const https = require('https');
 const fs = require('fs');
@@ -20,7 +20,7 @@ function buildSoapFault(message, version) {
 }
 function getSampleWsdl() {
     return `<?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://schemas.xmlsoap.org/wsdl/"
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
              xmlns:tns="https://example.com/weatherservice"
              xmlns:xsd="http://www.w3.org/2001/XMLSchema"
              xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
