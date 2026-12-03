@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
@@ -43,7 +43,7 @@ public static class Soap
                     var wsdlContent = await WsdlHandler.LoadWsdlContentAsync(options, httpClient, cancellationToken);
                     targetNamespace = WsdlHandler.GetTargetNamespace(wsdlContent);
 
-                    var validationResult = WsdlHandler.ValidateBodyAgainstWsdl(input.MessageBody, wsdlContent);
+                    var validationResult = WsdlHandler.ValidateBodyAgainstWsdl(input.MessageBody, wsdlContent, options.RequireWsdlSchema);
                     if (!validationResult.IsValid)
                     {
                         throw new InvalidOperationException(

@@ -1,10 +1,14 @@
 # Changelog
 
-## [1.2.0] - 2026-12-1
+## [2.0.0] - 2026-12-1
+
+### Added
+
+- New option `RequireWsdlSchema` (default `false`). When `true`, WSDL body validation fails if the WSDL contains no inline schema.
 
 ### Changed
 
-- Updated standard SOAP and WS- namespace URIs to match their official specification identifiers.
+- [BreakingChange] Corrected the WS-* namespace identifiers and WSDL namespace matching to use the specification-defined HTTP URIs. Integrations that explicitly match the previous HTTPS WS-* URIs may need updating.
 
 ## [1.1.0] - 2026-08-19
 

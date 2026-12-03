@@ -228,6 +228,14 @@ public class Options
     public string WsdlUrl { get; set; } = string.Empty;
 
     /// <summary>
+    /// If true, validation fails when the WSDL contains no inline schema (nothing to validate against).
+    /// If false, validation is silently skipped in that case. Schemas loaded via xsd:import are not supported.
+    /// </summary>
+    /// <example>false</example>
+    [DefaultValue(false)]
+    public bool RequireWsdlSchema { get; set; } = false;
+
+    /// <summary>
     /// When true, exceptions are thrown on failure instead of returning a failed Result.
     /// </summary>
     /// <example>true</example>

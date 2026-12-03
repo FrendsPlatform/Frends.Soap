@@ -7,6 +7,9 @@ namespace Frends.Soap.Request.Tests.UnitTests;
 [TestFixture]
 public class WsdlHandlerTests
 {
+    private const string WsdlWithoutSchema =
+    @"<definitions xmlns=""http://schemas.xmlsoap.org/wsdl/""><message name=""M""/></definitions>";
+
     [Test]
     public void ValidateBodyAgainstWsdl_WithValidBody_ReturnsTrue()
     {
@@ -15,7 +18,7 @@ public class WsdlHandlerTests
         var validBody = GetTestFile("valid_body.xml");
 
         // Act
-        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl(validBody, wsdlContent);
+        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl(validBody, wsdlContent, true);
 
         // Assert
         Assert.That(isValid, Is.True);
@@ -26,7 +29,7 @@ public class WsdlHandlerTests
     public void ValidateBodyAgainstWsdl_WithNullWsdl_ReturnsTrue()
     {
         // Act
-        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl("<test/>", null);
+        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl("<test/>", null, true);
 
         // Assert
         Assert.That(isValid, Is.True);
@@ -37,7 +40,7 @@ public class WsdlHandlerTests
     public void ValidateBodyAgainstWsdl_WithEmptyWsdl_ReturnsTrue()
     {
         // Act
-        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl("<test/>", string.Empty);
+        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl("<test/>", string.Empty, true);
 
         // Assert
         Assert.That(isValid, Is.True);
@@ -75,6 +78,24 @@ public class WsdlHandlerTests
 
         // Assert
         Assert.That(targetNamespace, Is.Null);
+    }
+
+    [Test]
+    public void ValidateBodyAgainstWsdl_NoSchema_RequireFalse_ReturnsTrue()
+    {
+        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl("<test/>", WsdlWithoutSchema, false);
+
+        Assert.That(isValid, Is.True);
+        Assert.That(error, Is.Null.Or.Empty);
+    }
+
+    [Test]
+    public void ValidateBodyAgainstWsdl_NoSchema_RequireTrue_ReturnsFalse()
+    {
+        var (isValid, error) = WsdlHandler.ValidateBodyAgainstWsdl("<test/>", WsdlWithoutSchema, true);
+
+        Assert.That(isValid, Is.False);
+        Assert.That(error, Is.EqualTo("WSDL contains no inline schema."));
     }
 
     private static string GetTestFile(string filename)

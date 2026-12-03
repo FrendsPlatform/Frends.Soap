@@ -36,7 +36,7 @@ internal static class WsdlHandler
         return doc.DocumentElement?.GetAttribute("targetNamespace");
     }
 
-    internal static (bool IsValid, string Error) ValidateBodyAgainstWsdl(string body, string wsdlContent)
+    internal static (bool IsValid, string Error) ValidateBodyAgainstWsdl(string body, string wsdlContent, bool requireWsdlSchema)
     {
         if (string.IsNullOrWhiteSpace(wsdlContent))
             return (true, null);
@@ -63,7 +63,7 @@ internal static class WsdlHandler
         }
 
         if (schemaSet.Count == 0)
-            return (true, null);
+            return requireWsdlSchema ? (false, "WSDL contains no inline schema.") : (true, null);
 
         schemaSet.Compile();
 
