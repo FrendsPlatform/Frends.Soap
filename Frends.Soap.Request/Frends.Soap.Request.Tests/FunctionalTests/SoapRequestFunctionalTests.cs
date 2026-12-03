@@ -468,7 +468,7 @@ public class SoapRequestFunctionalTests
             IncludeWsTrust = false,
             IncludeWsFederation = false,
             ThrowErrorOnFailure = false,
-            WsAddressingReplyTo = "https://www.w3.org/2005/08/addressing/anonymous",
+            WsAddressingReplyTo = "http://www.w3.org/2005/08/addressing/anonymous",
             WsSecurityUsername = "user",
             WsSecurityPassword = "pass",
             WsSecurityPasswordType = "PasswordText",
@@ -738,7 +738,7 @@ public class SoapRequestFunctionalTests
             WsSecurityPassword = "pass",
             WsSecurityPasswordType = "PasswordText",
             WsSecurityTimestampMinutes = 5,
-            WsAddressingReplyTo = "https://www.w3.org/2005/08/addressing/anonymous",
+            WsAddressingReplyTo = "http://www.w3.org/2005/08/addressing/anonymous",
             WsReliableMessagingMessageNumber = 1,
         };
 

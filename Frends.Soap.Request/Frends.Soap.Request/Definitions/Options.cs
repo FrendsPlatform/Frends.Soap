@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Frends.Soap.Request.Attributes;
 using Frends.Soap.Request.Definitions.Enums;
@@ -83,7 +83,7 @@ public class Options
     /// <summary>
     /// WS-Addressing ReplyTo address.
     /// </summary>
-    /// <example>https://www.w3.org/2005/08/addressing/anonymous</example>
+    /// <example>http://www.w3.org/2005/08/addressing/anonymous</example>
     [DefaultValue("")]
     [DisplayFormat(DataFormatString = "Text")]
     [UIHint(nameof(IncludeWsAddressing), "", true)]
@@ -142,7 +142,7 @@ public class Options
     /// <summary>
     /// WS-Trust request type URI.
     /// </summary>
-    /// <example>https://docs.oasis-open.org/ws-sx/ws-trust/200512/Issue</example>
+    /// <example>http://docs.oasis-open.org/ws-sx/ws-trust/200512/Issue</example>
     [DefaultValue("")]
     [DisplayFormat(DataFormatString = "Text")]
     [UIHint(nameof(IncludeWsTrust), "", true)]
@@ -226,6 +226,14 @@ public class Options
     [RequiredIf(nameof(WsdlSource), WsdlSource.Url)]
     [DisplayFormat(DataFormatString = "Text")]
     public string WsdlUrl { get; set; } = string.Empty;
+
+    /// <summary>
+    /// If true, validation fails when the WSDL contains no inline schema (nothing to validate against).
+    /// If false, validation is silently skipped in that case. Schemas loaded via xsd:import are not supported.
+    /// </summary>
+    /// <example>false</example>
+    [DefaultValue(false)]
+    public bool RequireWsdlSchema { get; set; } = false;
 
     /// <summary>
     /// When true, exceptions are thrown on failure instead of returning a failed Result.

@@ -36,7 +36,7 @@ internal static class WsdlHandler
         return doc.DocumentElement?.GetAttribute("targetNamespace");
     }
 
-    internal static (bool IsValid, string Error) ValidateBodyAgainstWsdl(string body, string wsdlContent)
+    internal static (bool IsValid, string Error) ValidateBodyAgainstWsdl(string body, string wsdlContent, bool requireWsdlSchema)
     {
         if (string.IsNullOrWhiteSpace(wsdlContent))
             return (true, null);
@@ -45,8 +45,8 @@ internal static class WsdlHandler
         wsdlDoc.LoadXml(wsdlContent);
 
         var nsMgr = new XmlNamespaceManager(wsdlDoc.NameTable);
-        nsMgr.AddNamespace("wsdl", "https://schemas.xmlsoap.org/wsdl/");
-        nsMgr.AddNamespace("xsd", "https://www.w3.org/2001/XMLSchema");
+        nsMgr.AddNamespace("wsdl", "http://schemas.xmlsoap.org/wsdl/");
+        nsMgr.AddNamespace("xsd", "http://www.w3.org/2001/XMLSchema");
 
         var schemaNodes = wsdlDoc.SelectNodes("//wsdl:types/xsd:schema | //types/schema", nsMgr);
         var schemaSet = new XmlSchemaSet();
@@ -63,7 +63,7 @@ internal static class WsdlHandler
         }
 
         if (schemaSet.Count == 0)
-            return (true, null);
+            return requireWsdlSchema ? (false, "WSDL contains no inline schema.") : (true, null);
 
         schemaSet.Compile();
 
